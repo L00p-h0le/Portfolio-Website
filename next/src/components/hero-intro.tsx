@@ -47,7 +47,7 @@ export function HeroIntro({ cover, avatar, pill, identity, handle, intro, action
         {cover}
       </motion.div>
 
-      <div className="relative -mt-11 flex items-end justify-between gap-4 px-4 sm:-mt-12 sm:px-6">
+      <div className="relative -mt-11 flex flex-wrap items-end justify-between gap-4 px-4 sm:-mt-12 sm:px-6">
         <motion.div variants={avatarVariants}>{avatar}</motion.div>
         <motion.div variants={stagger} className="pb-1">
           <motion.div variants={item}>{pill}</motion.div>

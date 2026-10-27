@@ -9,6 +9,12 @@ import { buildSearchIndex, type SearchEntry, type SearchGroup } from "@/lib/sear
 const groups: SearchGroup[] = ["Pages", "Projects", "Links"];
 const index = buildSearchIndex();
 
+/** Plain substring match over label + keywords; predictable for a small index. */
+function paletteFilter(value: string, search: string, keywords?: string[]) {
+  const haystack = [value, ...(keywords ?? [])].join(" ").toLowerCase();
+  return haystack.includes(search.trim().toLowerCase()) ? 1 : 0;
+}
+
 export function CommandPalette() {
   const [open, setOpen] = useState(false);
   const router = useRouter();
@@ -59,6 +65,7 @@ export function CommandPalette() {
         overlayClassName="fixed inset-0 z-50 bg-bg/60 backdrop-blur-sm"
         contentClassName="fixed inset-x-4 top-[12vh] z-50 mx-auto max-w-lg overflow-hidden rounded-card border border-line bg-surface/90 shadow-2xl backdrop-blur-xl outline-none"
         loop
+        filter={paletteFilter}
       >
         <div className="flex items-center gap-2 border-b border-line px-4">
           <MagnifyingGlass size={18} className="shrink-0 text-quiet" aria-hidden />

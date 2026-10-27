@@ -8,7 +8,7 @@ import { ThemeToggle } from "./theme-toggle";
 export function Header() {
   return (
     <header className="glass sticky top-0 z-40 border-b border-line">
-      <div className="flex h-16 items-center justify-between gap-4 px-5 sm:h-18 sm:px-8">
+      <div className="flex h-16 items-center justify-between gap-3 px-4 sm:h-18 sm:gap-4 sm:px-8">
         <Link
           href="/"
           aria-label="Prabhat, home"
@@ -17,7 +17,7 @@ export function Header() {
           p<span className="text-accent">.</span>
         </Link>
 
-        <nav aria-label="Primary" className="flex items-center gap-1 sm:gap-2">
+        <nav aria-label="Primary" className="flex items-center gap-0.5 sm:gap-2">
           {nav.map((item) =>
             item.external ? (
               <a
@@ -25,7 +25,7 @@ export function Header() {
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={cx(navLink, "hidden sm:inline-flex")}
+                className={cx(navLinkBase, "hidden sm:inline-flex")}
               >
                 {item.label}
                 <ArrowUpRight size={13} aria-hidden />
@@ -45,5 +45,6 @@ export function Header() {
   );
 }
 
-const navLink =
-  "inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-sm font-medium text-muted transition-colors hover:bg-raised hover:text-ink";
+const navLinkBase =
+  "items-center gap-1 rounded-full px-2 py-1.5 text-[13px] font-medium text-muted transition-colors hover:bg-raised hover:text-ink sm:px-2.5 sm:text-sm";
+const navLink = cx("inline-flex", navLinkBase);

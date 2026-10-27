@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Prabhat Raghuvanshi — Portfolio
 
-## Getting Started
+Next.js (App Router) + Tailwind CSS + TypeScript rewrite of the portfolio, deployed on Vercel.
 
-First, run the development server:
+## Run locally
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Requires Node.js 20+.
+
+```sh
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build (also typechecks)
+npm run start    # serve the production build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Edit
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `src/data/projects.ts` — the three case studies: copy, links, stack, facts, sections, screenshot dimensions.
+- `src/data/site.ts` — profile, contact details, navigation, About/Approach/Toolbox/Services/Contact copy.
+- `src/app/globals.css` — colour tokens for light and dark, fonts, type scale, the `seam`, `glass`, `card` and `tint-wash` utilities.
+- `src/components/` — one file per section. Only eight files are client components (`providers`, `theme-toggle`, `command-palette`, `reveal`, `hero-intro`, `monogram`, `toolbox`, `copy-email-button`); everything else renders on the server.
+- `src/lib/og.tsx` — the shared social-card layout used by `/opengraph-image` and `/projects/[slug]/opengraph-image`.
+- `public/images/` — cover illustration and project screenshots; `public/prabhat-raghuvanshi-resume.pdf`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The command palette (Ctrl/⌘ K) builds its index from `site.ts` and `projects.ts`, so new projects appear there automatically, as they do in the sitemap and the JSON-LD.
 
-## Learn More
+## Deploy
 
-To learn more about Next.js, take a look at the following resources:
+Import the repository on Vercel and set **Root Directory** to `next`. Once a domain is attached, set `NEXT_PUBLIC_SITE_URL` (for example `https://example.com`) so canonical URLs, the sitemap and social cards use it; until then the Vercel production URL is used.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Credits
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Fonts: DM Sans and Instrument Serif (SIL Open Font License), loaded through `next/font/google`; the TTF copies in `src/assets/fonts/` are used only to render the social cards. Licences in `public/licenses/`.
+- Icons: Phosphor Icons (MIT).
+- Cover illustration and page design are original to this project.

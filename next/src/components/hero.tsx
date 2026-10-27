@@ -90,7 +90,7 @@ export function Hero() {
 
 export function AvailabilityPill({ label = site.availability }: { label?: string }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-muted">
+    <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium whitespace-nowrap text-muted">
       <span
         aria-hidden="true"
         className="size-2 rounded-full bg-accent motion-safe:animate-pulse-dot"

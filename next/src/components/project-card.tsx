@@ -38,10 +38,15 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
       {/* Stretched link keeps the whole card clickable without nesting anchors. */}
       <Link href={href} className="absolute inset-0 z-10 rounded-card" aria-label={`Explore ${project.name}`} />
 
-      <div className="tint-wash">
+      <div className={cx("tint-wash", featured && "flex flex-col md:flex-1")}>
         <BrowserBar host={host} />
-        <div className={cx("px-4 pt-4", featured ? "sm:px-6 sm:pt-6" : "")}>
-          <div className="overflow-hidden rounded-t-xl border border-b-0 border-line bg-surface shadow-[0_-1px_0_rgb(255_255_255/0.4)_inset]">
+        <div className={cx("px-4 pt-4", featured && "sm:px-6 sm:pt-6 md:flex md:min-h-0 md:flex-1 md:flex-col")}>
+          <div
+            className={cx(
+              "overflow-hidden rounded-t-xl border border-b-0 border-line bg-surface shadow-[0_-1px_0_rgb(255_255_255/0.4)_inset]",
+              featured && "md:min-h-0 md:flex-1",
+            )}
+          >
             <Image
               src={project.image.src}
               width={project.image.width}
@@ -50,7 +55,7 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
               sizes={featured ? "(max-width: 768px) 100vw, 560px" : "(max-width: 768px) 100vw, 380px"}
               className={cx(
                 "w-full object-cover object-top transition-transform duration-500 ease-out-expo motion-safe:group-hover:scale-[1.015]",
-                featured ? "aspect-[16/10] md:aspect-auto md:h-[300px]" : "aspect-[16/9]",
+                featured ? "aspect-[16/10] md:aspect-auto md:h-full md:min-h-[300px]" : "aspect-[16/9]",
               )}
             />
           </div>

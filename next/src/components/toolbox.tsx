@@ -48,7 +48,7 @@ export function Toolbox() {
         })}
       </div>
 
-      <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4" aria-label="Technologies">
+      <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4" aria-label="Toolbox technologies">
         {toolbox.tools.map((tool) => {
           const hidden = filter !== "all" && tool.category !== filter;
           const Icon = tool.markIcon ? markIcons[tool.markIcon] : null;

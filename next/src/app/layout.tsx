@@ -66,7 +66,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to content
         </a>
         <Providers>
-          <div className="mx-auto flex min-h-dvh w-full max-w-[1008px] flex-col border-soft-line sm:border-x">
+          <div className="mx-auto flex min-h-dvh w-full max-w-[1008px] flex-col overflow-x-clip border-soft-line sm:border-x">
             <Header />
             <main id="main" className="flex-1">
               {children}

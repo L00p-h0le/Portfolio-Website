@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+/* Theme is driven by next-themes via data-theme; `dark:` utilities follow it. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --bg: #f6f5f1;
+  --surface: #efeee8;
+  --raised: #e7e8df;
+  --ink: #252a25;
+  --muted: #5e655c;
+  --quiet: #656d63;
+  --line: #d8dcd2;
+  --soft-line: #e1e3db;
+  --accent: #3d6c50;
+  --accent-bg: #e3ebe1;
+  --accent-ink: #f6f5f1;
+  --glow: 61 108 80;
+  --tint-pink: 176 96 118;
+  --tint-green: 70 128 92;
+  --tint-blue: 72 110 142;
+  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+  --card-shadow-hover: 0 14px 32px -18px rgb(37 42 37 / 0.35);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #101110;
+  --surface: #171917;
+  --raised: #1d201d;
+  --ink: #eeeae2;
+  --muted: #a1a69f;
+  --quiet: #80877f;
+  --line: #292d29;
+  --soft-line: #232723;
+  --accent: #a8cbb5;
+  --accent-bg: #1c2921;
+  --accent-ink: #101110;
+  --glow: 168 203 181;
+  --tint-pink: 236 150 172;
+  --tint-green: 150 212 172;
+  --tint-blue: 150 186 222;
+  --card-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
+  --card-shadow-hover: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 18px 36px -20px rgb(0 0 0 / 0.7);
+}
+
+/* No-JS fallback: follow the OS until next-themes sets data-theme. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #101110;
+    --surface: #171917;
+    --raised: #1d201d;
+    --ink: #eeeae2;
+    --muted: #a1a69f;
+    --quiet: #80877f;
+    --line: #292d29;
+    --soft-line: #232723;
+    --accent: #a8cbb5;
+    --accent-bg: #1c2921;
+    --accent-ink: #101110;
+    --glow: 168 203 181;
+    --tint-pink: 236 150 172;
+    --tint-green: 150 212 172;
+    --tint-blue: 150 186 222;
+    --card-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
+    --card-shadow-hover: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 18px 36px -20px rgb(0 0 0 / 0.7);
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-quiet: var(--quiet);
+  --color-line: var(--line);
+  --color-soft-line: var(--soft-line);
+  --color-accent: var(--accent);
+  --color-accent-bg: var(--accent-bg);
+  --color-accent-ink: var(--accent-ink);
+
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --radius-card: 18px;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-spin-once: spin-once 0.8s var(--ease-out-expo);
+  --animate-pulse-dot: pulse-dot 2.4s ease-in-out infinite;
+
+  @keyframes spin-once {
+    from {
+      transform: rotate(0deg) scale(1);
+    }
+    50% {
+      transform: rotate(180deg) scale(1.08);
+    }
+    to {
+      transform: rotate(360deg) scale(1);
+    }
+  }
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgb(var(--glow) / 0.45);
+    }
+    60% {
+      box-shadow: 0 0 0 6px rgb(var(--glow) / 0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 92px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.012em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  ::selection {
+    background-color: var(--accent-bg);
+    color: var(--ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+/* Hatched "seam" divider: a stitched strip that fades at both ends. */
+@utility seam {
+  height: 12px;
+  background-image: repeating-linear-gradient(135deg, var(--line) 0 1px, transparent 1px 7px);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+/* Translucent surface used only by the header, palette, and hero glow. */
+@utility glass {
+  background-color: color-mix(in oklab, var(--bg) 78%, transparent);
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+}
+
+@utility card {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-shadow);
+}
+
+@utility card-hover {
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* Per-project tint; `--tint` is set inline from the project colour. */
+@utility tint-wash {
+  background-image: linear-gradient(180deg, rgb(var(--tint) / 0.16), rgb(var(--tint) / 0.03) 70%, transparent);
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}

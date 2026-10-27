@@ -1,5 +1,15 @@
 node_modules/
-.DS_Store
-*.tar.gz
+.next/
+out/
 *.log
-.openai/*.local.*
+.DS_Store
+.vercel/
+.env*.local
+
+# local-only material
+.openai/
+qa/
+PORTFOLIO_PLAN.md
+*.zip
+site/IMAGE_PROMPT.md
+site/VERIFICATION.md

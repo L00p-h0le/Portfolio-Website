@@ -18,7 +18,6 @@ export function Navbar() {
   useGSAP(
     () => {
       const duration = prefersReducedMotion() ? 0 : 0.7
-      gsap.to('[data-nav-bg]', { autoAlpha: 1, duration, delay: 0.2 })
       gsap.fromTo('[data-nav-in]', { y: 8 }, { autoAlpha: 1, y: 0, duration, stagger: 0.07, delay: 0.2 })
     },
     { scope: root },
@@ -45,48 +44,55 @@ export function Navbar() {
     scrollToTarget(target)
   }
 
+  // Floating pieces rather than a full-width bar: the initials in a circle on
+  // the left, the links in a pill and the theme toggle on the right.
+  const glass = 'border border-line bg-bg/80 backdrop-blur-md'
+
   return (
-    <header ref={root} className="fixed inset-x-0 top-0 z-60 h-(--nav-h)">
-      <div
-        data-nav-bg
-        className="invisible absolute inset-0 border-b border-line bg-bg/80 opacity-0 backdrop-blur-md"
-      />
-      <div className="relative flex h-full items-center justify-between px-5 md:px-10">
+    <header ref={root} className="pointer-events-none fixed inset-x-0 top-0 z-60 h-(--nav-h)">
+      <div className="flex h-full items-center justify-between gap-2 px-3 sm:px-5 md:px-10">
         <a
           href="#top"
           onClick={go(0)}
           aria-label={`${content.name}, back to top`}
           data-nav-in
-          className="display-wide invisible shrink-0 text-xl opacity-0 transition-colors hover:text-accent"
+          className={`display-wide pointer-events-auto invisible grid size-11 shrink-0 place-items-center rounded-full text-[0.8rem] tracking-tight opacity-0 transition-colors hover:border-fg ${glass}`}
         >
-          {initials}
-          <span className="text-accent">.</span>
+          <span>
+            {initials}
+            <span className="text-accent">.</span>
+          </span>
         </a>
 
-        <nav aria-label="Primary" className="flex items-center gap-4 sm:gap-8">
-          {LINKS.map(({ id, label }) => (
-            <a
-              key={id}
-              href={`#${id}`}
-              onClick={go(`#${id}`)}
-              data-nav-in
-              aria-current={active === id ? 'true' : undefined}
-              className={`label invisible relative py-2 opacity-0 transition-colors hover:text-fg ${
-                active === id ? 'text-fg' : 'text-muted'
-              }`}
-            >
-              {label}
-              <span
-                className={`absolute inset-x-0 bottom-0 h-px origin-left bg-accent transition-transform duration-300 ${
-                  active === id ? 'scale-x-100' : 'scale-x-0'
+        <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-2">
+          <nav
+            aria-label="Primary"
+            data-nav-in
+            className={`invisible flex h-11 items-center gap-3 rounded-full px-3.5 opacity-0 sm:gap-7 sm:px-7 ${glass}`}
+          >
+            {LINKS.map(({ id, label }) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                onClick={go(`#${id}`)}
+                aria-current={active === id ? 'true' : undefined}
+                className={`label relative whitespace-nowrap py-1 transition-colors hover:text-fg ${
+                  active === id ? 'text-fg' : 'text-muted'
                 }`}
-              />
-            </a>
-          ))}
+              >
+                {label}
+                <span
+                  className={`absolute inset-x-0 -bottom-0.5 h-px origin-left bg-accent transition-transform duration-300 ${
+                    active === id ? 'scale-x-100' : 'scale-x-0'
+                  }`}
+                />
+              </a>
+            ))}
+          </nav>
           <span data-nav-in className="invisible opacity-0">
             <ThemeToggle />
           </span>
-        </nav>
+        </div>
       </div>
     </header>
   )

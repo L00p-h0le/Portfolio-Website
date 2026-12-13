@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
 import { content } from '../content'
 import { gsap, prefersReducedMotion, ScrollTrigger, scrollToTarget, useGSAP } from '../lib/gsap'
+import { onHeroReady } from '../lib/heroReady'
 
 const LINKS = [
   { id: 'work', label: 'Work' },
@@ -13,25 +14,27 @@ export function Navbar() {
   const root = useRef<HTMLElement>(null)
   const [active, setActive] = useState<string | null>(null)
 
-  // Hidden on the hero; comes in as the second screen (#what) slides up over
-  // it, and leaves again on the way back up.
+  // Comes in once the hero name has landed, then stays. If someone scrolls on
+  // before that, it comes in once the next screen is about halfway up.
   useGSAP(
     () => {
       const reduce = prefersReducedMotion()
-      const tl = gsap.timeline()
+      const tl = gsap.timeline({ paused: true })
       tl.fromTo(
         '[data-nav-in]',
         { autoAlpha: 0, y: -12 },
         { autoAlpha: 1, y: 0, duration: reduce ? 0.01 : 0.6, ease: 'power3.out', stagger: reduce ? 0 : 0.07 },
       )
+      const show = () => {
+        if (!tl.isActive() && tl.progress() === 0) tl.play()
+      }
+      const stopWaiting = onHeroReady(show)
       ScrollTrigger.create({
-        // Looked up on the document: this hook's scope is the header itself.
-        trigger: document.getElementById('what'),
-        start: 'top 45%',
-        end: 'max',
-        animation: tl,
-        toggleActions: 'play none none reverse',
+        start: () => innerHeight * 0.45,
+        once: true,
+        onEnter: show,
       })
+      return stopWaiting
     },
     { scope: root },
   )

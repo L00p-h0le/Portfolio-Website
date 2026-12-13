@@ -18,10 +18,10 @@ npm run lint
 
 ### 1. Content: `src/content.ts`
 
-Every piece of text on the site lives in this one file: name, role, the "what I do" headline, skill tags, about statement, experience, projects, and the email / X / GitHub links.
+Every piece of text on the site lives in this one file: name, role, tech stack, about statement, experience, projects, and the email / X / GitHub links.
 
-- Keep each headline line to about 10 characters so it fits on phones.
 - In the about statement, wrap a word in `*asterisks*` to set it in the accent serif.
+- A tech stack entry's `icon` is a logo from [Simple Icons](https://simpleicons.org) (`si<Name>`, imported at the top of the file). Without one, the name is shown as a wordmark. The first three are shown large.
 - A project's `image` is its thumbnail. The current ones are screenshots of the live sites in `public/projects/`. Without an image, the card shows the project title instead.
 
 ### 2. Colours and type: `src/index.css`
@@ -32,11 +32,10 @@ The palette is three CSS variables (`--bg`, `--fg`, `--accent`) at the top of th
 
 | Path | What it does |
 | --- | --- |
-| `src/sections/` | Hero, WhatIDo, About, Experience, Projects, Contact. Each owns its ScrollTrigger animations. |
-| `src/components/Marquee.tsx` | The moving skill strip. It speeds up and reverses with scroll direction. |
+| `src/sections/` | Hero, TechStack, About, Experience, Projects, Contact. Each owns its ScrollTrigger animations. |
 
 The hero name enters with a small physics simulation (`src/lib/kineticText.ts`, driven by `src/lib/kineticName.ts`). Ported from the kinetic-hero prototype, its letters fly in, rebound off a soft cushion and collide pair by pair, squashing, flashing the accent colour and sending out ripple rings. Once settled they can be hovered, tapped or dragged.
 
 While it is being tuned, a settings panel (`src/components/KineticTuner.tsx`, values in `src/lib/kineticTuning.ts`) shows in development or with `?tune` in the URL. It is temporary: bake the chosen values into `DEFAULT_TUNING` and remove the panel.
 
-The hero and the "what I do" screen are pinned, and the next screen slides up over each one. Visitors who prefer reduced motion get no pinned or scrubbed sections, with everything shown straight away.
+The hero is pinned, and the next screen slides up over it. Visitors who prefer reduced motion get no pinned or scrubbed sections, with everything shown straight away.

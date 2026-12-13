@@ -49,10 +49,15 @@ function parseColor(value: string, fallback: Rgb): Rgb {
 
 /**
  * Animate the `lines` (elements whose only child is their text) inside `h1`,
- * with rings and strings drawn on `stage`. Returns a cleanup that restores the
- * plain text.
+ * with rings and strings drawn on `stage`. `onSettle` runs once, when the
+ * entrance first comes to rest. Returns a cleanup that restores the plain text.
  */
-export function kineticName(stage: HTMLElement, h1: HTMLElement, lines: HTMLElement[]): () => void {
+export function kineticName(
+  stage: HTMLElement,
+  h1: HTMLElement,
+  lines: HTMLElement[],
+  onSettle?: () => void,
+): () => void {
   const fg = parseColor(getComputedStyle(h1).color, [19, 19, 24])
   const accent = parseColor(getComputedStyle(document.documentElement).getPropertyValue('--accent'), [232, 64, 28])
   const fgCss = `rgb(${fg.join(',')})`
@@ -317,7 +322,11 @@ export function kineticName(stage: HTMLElement, h1: HTMLElement, lines: HTMLElem
     if (tuning.paused) return sleep()
     stepSimulation(sim, (deltaMs / 1000) * tuning.timeScale, tuning)
     render()
-    if (sim.isSettled && !drag) sleep()
+    if (sim.isSettled && !drag) {
+      sleep()
+      onSettle?.()
+      onSettle = undefined
+    }
   }
   const wake = () => {
     if (running || dead || getTuning().paused) return

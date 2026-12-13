@@ -2,10 +2,34 @@
  * ALL SITE CONTENT LIVES HERE.
  *
  * Nothing else in the project needs to change when you edit this file.
- *
- * The hero artwork is not set here: it is the frame sprite in public/hero,
- * built from a video with `npm run frames -- <video>`.
  */
+import type { SimpleIcon } from 'simple-icons'
+import {
+  siEthers,
+  siFigma,
+  siGithub,
+  siGsap,
+  siReact,
+  siSolidity,
+  siTailwindcss,
+  siTypescript,
+  siVercel,
+} from 'simple-icons'
+
+/** The Motion logo (motion.dev), from public/Motion_light.svg. */
+const motionLogo = {
+  viewBox: '0 0 1103 386',
+  path: 'M416.473 0 198.54 385.66H0L170.17 84.522C196.549 37.842 262.377 0 317.203 0Zm486.875 96.415c0-53.249 44.444-96.415 99.27-96.415 54.826 0 99.27 43.166 99.27 96.415 0 53.248-44.444 96.415-99.27 96.415-54.826 0-99.27-43.167-99.27-96.415ZM453.699 0h198.54L434.306 385.66h-198.54Zm234.492 0h198.542L716.56 301.138c-26.378 46.68-92.207 84.522-147.032 84.522h-99.27Z',
+}
+
+export type Tech = {
+  name: string
+  /**
+   * A one-colour logo: a Simple Icons entry, or any single path with its
+   * viewBox (24 x 24 when left out). Without one, the name is shown as a wordmark.
+   */
+  icon?: Pick<SimpleIcon, 'path'> & { viewBox?: string }
+}
 
 export type Job = {
   /** Shown large beside the role. Keep it to four characters. */
@@ -39,31 +63,29 @@ const GITHUB = 'https://github.com/L00p-h0le'
 
 export const content = {
   name: 'Prabhat Raghuvanshi',
-  role: 'Frontend & Web3 Developer',
+  /** Shown above the name on the hero, and in the browser tab title. */
+  role: 'Frontend and Solidity Developer',
   /** City, Country. Leave empty to hide it. */
   location: '',
-  availability: 'Open to new opportunities',
 
-  hero: {
-    /** Big headline on the "what I do" screen. Keep each line to about 10 characters so it fits narrow screens. */
-    lines: ['Frontends', '& smart', 'contracts.'],
-    intro:
-      'I build React and TypeScript interfaces, and the Solidity contracts behind them: tested with Foundry, deployed to the Sepolia testnet.',
-  },
-
-  /** The moving strip under the hero. */
-  skills: [
-    'React & TypeScript',
-    'Solidity',
-    'Foundry',
-    'Wagmi & Ethers.js',
-    'Fuzz & Invariant Testing',
-    'Tailwind CSS',
-    'TanStack',
-    'Hardhat',
-    'GSAP',
-    'C++',
-  ],
+  /**
+   * "My tech stack", under the hero. The first three are shown large.
+   * `icon` is a logo from Simple Icons (simpleicons.org: import it above as
+   * si<Name>); without one, the name is shown as a wordmark.
+   */
+  stack: [
+    { name: 'React', icon: siReact },
+    { name: 'TypeScript', icon: siTypescript },
+    { name: 'Solidity', icon: siSolidity },
+    { name: 'Foundry' },
+    { name: 'Ethers.js', icon: siEthers },
+    { name: 'Tailwind CSS', icon: siTailwindcss },
+    { name: 'Motion', icon: motionLogo },
+    { name: 'GSAP', icon: siGsap },
+    { name: 'Figma', icon: siFigma },
+    { name: 'Vercel', icon: siVercel },
+    { name: 'GitHub', icon: siGithub },
+  ] satisfies Tech[],
 
   about: {
     /** Wrap a word in *asterisks* to set it in the accent serif. */

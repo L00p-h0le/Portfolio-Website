@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://prabhat-raghuvanshi-dev.honeyflea130.chatgpt.site/sitemap.xml

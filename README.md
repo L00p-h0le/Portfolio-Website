@@ -35,4 +35,8 @@ The palette is three CSS variables (`--bg`, `--fg`, `--accent`) at the top of th
 | `src/sections/` | Hero, WhatIDo, About, Experience, Projects, Contact. Each owns its ScrollTrigger animations. |
 | `src/components/Marquee.tsx` | The moving skill strip. It speeds up and reverses with scroll direction. |
 
+The hero name enters with a small physics simulation (`src/lib/kineticText.ts`, driven by `src/lib/kineticName.ts`). Ported from the kinetic-hero prototype, its letters fly in, rebound off a soft cushion and collide pair by pair, squashing, flashing the accent colour and sending out ripple rings. Once settled they can be hovered, tapped or dragged.
+
+While it is being tuned, a settings panel (`src/components/KineticTuner.tsx`, values in `src/lib/kineticTuning.ts`) shows in development or with `?tune` in the URL. It is temporary: bake the chosen values into `DEFAULT_TUNING` and remove the panel.
+
 The hero and the "what I do" screen are pinned, and the next screen slides up over each one. Visitors who prefer reduced motion get no pinned or scrubbed sections, with everything shown straight away.

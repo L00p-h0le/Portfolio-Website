@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Reference copy of the kinetic-hero prototype
+kinetic-hero/

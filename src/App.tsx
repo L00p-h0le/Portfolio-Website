@@ -1,8 +1,10 @@
 import { useEffect } from 'react'
+import { KineticTuner } from './components/KineticTuner'
 import { Marquee } from './components/Marquee'
 import { Navbar } from './components/Navbar'
 import { content } from './content'
 import { ScrollTrigger } from './lib/gsap'
+import { tunerEnabled } from './lib/kineticTuning'
 import { About } from './sections/About'
 import { Contact } from './sections/Contact'
 import { Experience } from './sections/Experience'
@@ -33,6 +35,8 @@ export default function App() {
           </div>
         </div>
       </main>
+      {/* Temporary: settings for the hero name animation (dev, or ?tune). */}
+      {tunerEnabled && <KineticTuner />}
     </>
   )
 }

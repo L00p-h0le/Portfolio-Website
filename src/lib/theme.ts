@@ -3,7 +3,7 @@ export type Theme = 'light' | 'dark'
 const listeners = new Set<() => void>()
 
 export function getTheme(): Theme {
-  return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
+  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
 }
 
 export function setTheme(theme: Theme) {

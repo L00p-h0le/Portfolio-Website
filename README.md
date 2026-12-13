@@ -34,6 +34,6 @@ The palette is three CSS variables per theme (`--bg`, `--fg`, `--accent`) at the
 | --- | --- |
 | `src/sections/` | Hero, WhatIDo, About, Experience, Projects, Contact. Each owns its ScrollTrigger animations. |
 | `src/components/Marquee.tsx` | The moving skill strip. It speeds up and reverses with scroll direction. |
-| `src/lib/theme.ts` | Dark / light theme, saved in `localStorage`, defaulting to the system setting. |
+| `src/lib/theme.ts` | Light / dark theme. Light by default; the visitor's choice is saved in `localStorage`. |
 
 The hero and the "what I do" screen are pinned, and the next screen slides up over each one. Visitors who prefer reduced motion get no pinned or scrubbed sections, with everything shown straight away.

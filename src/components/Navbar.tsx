@@ -5,8 +5,8 @@ import { gsap, prefersReducedMotion, ScrollTrigger, scrollToTarget, useGSAP } fr
 import { onHeroReady } from '../lib/heroReady'
 
 const LINKS = [
-  { id: 'work', label: 'Work' },
   { id: 'projects', label: 'Projects' },
+  { id: 'work', label: 'Work' },
   { id: 'contact', label: "Let's talk" },
 ]
 

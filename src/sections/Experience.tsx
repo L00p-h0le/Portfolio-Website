@@ -36,11 +36,13 @@ export function Experience() {
             autoAlpha: (k: number) => (k === 0 ? 1 : 0),
             yPercent: (k: number) => (k === 0 ? 0 : 30),
           })
+          // The switch line sits high (40%) so a short role, one with no
+          // bullet points, keeps its year while it is the one being read.
           rows.forEach((row, i) => {
             ScrollTrigger.create({
               trigger: row,
-              start: i === 0 ? 'top 90%' : 'top 58%',
-              end: 'bottom 58%',
+              start: i === 0 ? 'top 90%' : 'top 40%',
+              end: 'bottom 40%',
               onToggle: (self) => self.isActive && activate(i),
             })
           })
@@ -131,17 +133,21 @@ export function Experience() {
               <p data-rise className="mt-3 font-serif text-2xl italic text-accent md:text-3xl">
                 {job.role}
               </p>
-              <p data-rise className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-                {job.summary}
-              </p>
-              <ul className="mt-6 max-w-xl space-y-3">
-                {job.points.map((point, k) => (
-                  <li key={k} data-rise className="flex gap-4 leading-snug">
-                    <span aria-hidden="true" className="mt-[0.5em] size-1.5 shrink-0 bg-accent" />
-                    {point}
-                  </li>
-                ))}
-              </ul>
+              {job.summary && (
+                <p data-rise className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+                  {job.summary}
+                </p>
+              )}
+              {job.points && job.points.length > 0 && (
+                <ul className="mt-6 max-w-xl space-y-3">
+                  {job.points.map((point, k) => (
+                    <li key={k} data-rise className="flex gap-4 leading-snug">
+                      <span aria-hidden="true" className="mt-[0.5em] size-1.5 shrink-0 bg-accent" />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))}
         </ol>

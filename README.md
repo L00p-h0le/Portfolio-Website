@@ -32,7 +32,7 @@ The palette is three CSS variables (`--bg`, `--fg`, `--accent`) at the top of th
 
 | Path | What it does |
 | --- | --- |
-| `src/sections/` | Hero, TechStack, About, Experience, Projects, Contact. Each owns its ScrollTrigger animations. |
+| `src/sections/` | Hero, About, Projects, TechStack, Experience, Contact, in page order. Each owns its ScrollTrigger animations. |
 
 The hero name enters with a small physics simulation (`src/lib/kineticText.ts`, driven by `src/lib/kineticName.ts`). Ported from the kinetic-hero prototype, its letters fly in, rebound off a soft cushion and collide pair by pair, squashing, flashing the accent colour and sending out ripple rings. Once settled they can be hovered, tapped or dragged.
 

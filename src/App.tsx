@@ -23,10 +23,10 @@ export default function App() {
         <Hero />
         {/* An opaque layer that slides up over the pinned hero. */}
         <div className="relative z-10 bg-bg">
-          <TechStack />
           <About />
-          <Experience />
           <Projects />
+          <TechStack />
+          <Experience />
           <Contact />
         </div>
       </main>

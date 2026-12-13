@@ -37,8 +37,10 @@ export type Job = {
   period: string
   company: string
   role: string
-  summary: string
-  points: string[]
+  /** One line under the role. Optional. */
+  summary?: string
+  /** Bullet points. Optional. */
+  points?: string[]
 }
 
 export type Project = {
@@ -94,6 +96,12 @@ export const content = {
   },
 
   experience: [
+    {
+      year: '2026',
+      period: 'Oct 2026 to Present',
+      company: 'Mintways Technologies',
+      role: 'Freelance Frontend Developer',
+    },
     {
       year: '2025',
       period: 'Oct 2025 to May 2026',

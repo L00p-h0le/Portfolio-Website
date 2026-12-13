@@ -67,10 +67,10 @@ export function Projects() {
           className="flex flex-col gap-20 px-5 py-24 md:px-10 lg:h-full lg:w-max lg:flex-row lg:items-center lg:gap-[5vw] lg:pb-10 lg:pt-(--nav-h) lg:will-change-transform"
         >
           <header className="shrink-0 lg:w-[38vw]">
-            <h2 className="display-wide text-[clamp(2.4rem,11vw,5rem)] lg:text-[clamp(3rem,5.6vw,7rem)]">
-              {['Selected', 'work'].map((line, i) => (
+            <h2 className="display-wide text-[clamp(2.4rem,11vw,5rem)] lg:text-[clamp(3rem,5vw,7rem)]">
+              {['Projects'].map((line) => (
                 <span key={line} className="block overflow-hidden pb-[0.06em]">
-                  <span data-title className={`block ${i === 1 ? 'text-accent' : ''}`}>
+                  <span data-title className="block text-accent">
                     {line}
                   </span>
                 </span>

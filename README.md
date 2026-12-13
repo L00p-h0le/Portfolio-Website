@@ -38,4 +38,4 @@ The hero name enters with a small physics simulation (`src/lib/kineticText.ts`, 
 
 While it is being tuned, a settings panel (`src/components/KineticTuner.tsx`, values in `src/lib/kineticTuning.ts`) shows in development or with `?tune` in the URL. It is temporary: bake the chosen values into `DEFAULT_TUNING` and remove the panel.
 
-The hero is pinned, and the next screen slides up over it. Visitors who prefer reduced motion get no pinned or scrubbed sections, with everything shown straight away.
+The hero is pinned, and the next screen slides up over it. On desktop, the projects section opens with the first project as a card beside the heading; scrolling grows it to fill the screen, then wipes each next project up over it from the bottom edge. Phones get a stacked list. Visitors who prefer reduced motion get no pinned or scrubbed sections, with everything shown straight away.

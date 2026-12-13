@@ -14,11 +14,25 @@ export function Navbar() {
   const root = useRef<HTMLElement>(null)
   const [active, setActive] = useState<string | null>(null)
 
-  // Entrance.
+  // Hidden on the hero; comes in as the second screen (#what) slides up over
+  // it, and leaves again on the way back up.
   useGSAP(
     () => {
-      const duration = prefersReducedMotion() ? 0 : 0.7
-      gsap.fromTo('[data-nav-in]', { y: 8 }, { autoAlpha: 1, y: 0, duration, stagger: 0.07, delay: 0.2 })
+      const reduce = prefersReducedMotion()
+      const tl = gsap.timeline()
+      tl.fromTo(
+        '[data-nav-in]',
+        { autoAlpha: 0, y: -12 },
+        { autoAlpha: 1, y: 0, duration: reduce ? 0.01 : 0.6, ease: 'power3.out', stagger: reduce ? 0 : 0.07 },
+      )
+      ScrollTrigger.create({
+        // Looked up on the document: this hook's scope is the header itself.
+        trigger: document.getElementById('what'),
+        start: 'top 45%',
+        end: 'max',
+        animation: tl,
+        toggleActions: 'play none none reverse',
+      })
     },
     { scope: root },
   )

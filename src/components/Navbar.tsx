@@ -2,7 +2,6 @@ import { useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
 import { content } from '../content'
 import { gsap, prefersReducedMotion, ScrollTrigger, scrollToTarget, useGSAP } from '../lib/gsap'
-import { ThemeToggle } from './ThemeToggle'
 
 const LINKS = [
   { id: 'work', label: 'Work' },
@@ -59,7 +58,7 @@ export function Navbar() {
   }
 
   // Floating pieces rather than a full-width bar: the initials in a circle on
-  // the left, the links in a pill and the theme toggle on the right.
+  // the left, the links in a pill on the right.
   const glass = 'border border-line bg-bg/80 backdrop-blur-md'
 
   return (
@@ -103,9 +102,6 @@ export function Navbar() {
               </a>
             ))}
           </nav>
-          <span data-nav-in className="invisible opacity-0">
-            <ThemeToggle />
-          </span>
         </div>
       </div>
     </header>

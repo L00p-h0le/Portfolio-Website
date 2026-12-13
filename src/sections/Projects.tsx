@@ -74,12 +74,12 @@ export function Projects() {
           },
         })
 
-        // 1. The first card grows to fill the screen.
+        // 1. The first card grows to fill the screen, its corners squaring off.
         const zero = panels[0]
         tl.fromTo(
           zero,
-          { top: () => card().top, left: () => card().left, width: () => card().width, height: () => card().height },
-          { top: 0, left: 0, width: () => stage.current!.clientWidth, height: () => stage.current!.clientHeight, duration: 1, ease: 'power2.inOut' },
+          { top: () => card().top, left: () => card().left, width: () => card().width, height: () => card().height, borderRadius: 16 },
+          { top: 0, left: 0, width: () => stage.current!.clientWidth, height: () => stage.current!.clientHeight, borderRadius: 0, duration: 1, ease: 'power2.inOut' },
           HOLD * 0.5,
         )
         // Its details are laid out at full width from the start, so they do
@@ -129,7 +129,7 @@ export function Projects() {
           <header data-intro>
             <h2 className="display-wide text-[clamp(2.4rem,11vw,5rem)] lg:text-[clamp(3rem,10.5vw,13rem)] lg:motion-safe:text-[clamp(3rem,5vw,7rem)]">
               <span className="block overflow-hidden pb-[0.06em]">
-                <span data-title className="block text-accent">
+                <span data-title className="block">
                   Projects
                 </span>
               </span>
@@ -148,7 +148,7 @@ export function Projects() {
             <div ref={slot} className="h-[46svh]" />
             <div data-card-info aria-hidden="true">
               <div className="mt-6 flex items-baseline justify-between gap-6">
-                <h3 className="font-display text-4xl font-bold leading-none tracking-[-0.02em]">{first.title}</h3>
+                <h3 className="font-display text-4xl font-bold leading-none tracking-[-0.02em] text-accent">{first.title}</h3>
                 <span className="label text-muted">
                   01{first.status && ` / ${first.status}`}
                 </span>
@@ -178,7 +178,7 @@ export function Projects() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`${project.title}, open the project`}
-                className="group relative block aspect-[4/3] w-full overflow-hidden border border-line bg-line lg:absolute lg:inset-0 lg:aspect-auto lg:border-0 lg:bg-fg"
+                className="group relative block aspect-[4/3] w-full overflow-hidden rounded-2xl border border-line bg-line lg:absolute lg:rounded-none lg:inset-0 lg:aspect-auto lg:border-0 lg:bg-fg"
               >
                 {project.image ? (
                   <img
@@ -208,7 +208,7 @@ export function Projects() {
                 </span>
                 <h3
                   data-rise
-                  className="mt-3 font-display text-3xl font-bold leading-none tracking-[-0.02em] md:text-4xl lg:mt-4 lg:text-[clamp(3rem,7vw,8rem)] lg:tracking-[-0.035em]"
+                  className="mt-3 font-display text-3xl font-bold leading-none tracking-[-0.02em] text-accent md:text-4xl lg:mt-4 lg:text-[clamp(3rem,7vw,8rem)] lg:tracking-[-0.035em]"
                 >
                   {project.title}
                 </h3>

@@ -8,6 +8,7 @@ import { Contact } from './sections/Contact'
 import { Experience } from './sections/Experience'
 import { Hero } from './sections/Hero'
 import { Projects } from './sections/Projects'
+import { Skills } from './sections/Skills'
 import { TechStack } from './sections/TechStack'
 
 export default function App() {
@@ -27,6 +28,7 @@ export default function App() {
           <Projects />
           <TechStack />
           <Experience />
+          <Skills />
           <Contact />
         </div>
       </main>

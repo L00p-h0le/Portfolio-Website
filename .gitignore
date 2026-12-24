@@ -25,3 +25,6 @@ dist-ssr
 
 # Reference copy of the kinetic-hero prototype
 kinetic-hero/
+
+# Superdesign scratch
+.superdesign/tmp/

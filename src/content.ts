@@ -48,11 +48,16 @@ export type Project = {
   /** Short note shown beside the number, e.g. where it is deployed. Optional. */
   status?: string
   description: string
-  tags: string[]
   live?: string
   code?: string
   /** Optional image URL (import it or put it in /public). Without one, the card shows its title instead. */
   image?: string
+}
+
+export type Skill = {
+  title: string
+  /** One line under the title. */
+  line: string
 }
 
 export type Link = {
@@ -90,10 +95,31 @@ export const content = {
   ] satisfies Tech[],
 
   about: {
-    /** Wrap a word in *asterisks* to set it in the accent serif. */
-    statement:
-      'I work on both sides of a dapp. On the front, I build *interfaces* in React and TypeScript: role-based dashboards, deep-linked routing, real-time updates. Underneath, I write Solidity contracts, then try to *break* them with fuzz, invariant and adversarial tests before they ship to testnet.',
+    /** One headline line each. Wrap a word in *asterisks* to set it in the accent serif. */
+    lines: ['Interfaces you can *feel*,', 'contracts you can *trust*.'],
+    /** Smaller line under the headline. */
+    description: 'I build both halves of a dapp.',
   },
+
+  /** "Skill set", after the work history. */
+  skills: [
+    {
+      title: 'Frontend Engineering',
+      line: 'React and TypeScript apps with clean state, deep links and live data.',
+    },
+    {
+      title: 'Smart Contracts',
+      line: 'Solidity in Foundry, from AMM pools to staking rewards.',
+    },
+    {
+      title: 'Web3 Integration',
+      line: 'Wallets, signing and chain reads wired into the UI with Wagmi and Ethers.js.',
+    },
+    {
+      title: 'Motion & Interaction',
+      line: 'GSAP and Motion that guide the eye instead of decorating the page.',
+    },
+  ] satisfies Skill[] as Skill[],
 
   experience: [
     {
@@ -122,8 +148,7 @@ export const content = {
       title: 'UNIDEX',
       status: 'Sepolia testnet',
       description:
-        'A Uniswap V2-style DEX built from scratch in Solidity: constant-product AMM, TWAP oracle, multi-hop router and protocol fee across 6 contracts. 65 unit, fuzz and invariant tests, including 128,000 randomized mint, burn and swap calls with zero K-invariant violations.',
-      tags: ['Solidity', 'Foundry', 'React', 'TypeScript', 'Wagmi'],
+        'A Uniswap V2-style exchange written from scratch in Solidity, with a price oracle and multi-hop swaps. Tested with 128,000 random trades and no broken invariants.',
       live: 'https://dex-flame-nu.vercel.app/',
       image: `${import.meta.env.BASE_URL}projects/unidex.webp`,
       code: `${GITHUB}/DEX`,
@@ -132,8 +157,7 @@ export const content = {
       title: 'Beginnerchef',
       status: 'Sepolia testnet',
       description:
-        'A multi-pool staking contract with allocPoint-weighted rewards paid from a pre-funded pool, so it never needs mint rights. A 20-test suite with fuzzing, invariants over 128K randomized calls and adversarial attack tests, written up in SECURITY.md.',
-      tags: ['Solidity', 'Foundry', 'Ethers.js', 'React', 'TypeScript', 'GSAP'],
+        'A staking farm with several pools that pays rewards from a pre-funded pot, so it never needs to mint tokens. Fuzzed and tested against common attacks.',
       live: 'https://beginner-chef-zeta.vercel.app/',
       image: `${import.meta.env.BASE_URL}projects/beginnerchef.webp`,
       code: `${GITHUB}/BeginnerChef`,
@@ -141,8 +165,7 @@ export const content = {
     {
       title: 'G33K',
       description:
-        'A multi-chain HD wallet generator for Ethereum and Solana using BIP39 mnemonics and standard derivation paths. Mnemonics live in a memory-only vault and are never written to storage.',
-      tags: ['React', 'TypeScript', 'Tailwind', 'Ethers.js', 'Solana web3.js'],
+        'A wallet generator for Ethereum and Solana. Your recovery phrase stays in memory and is never saved.',
       live: 'https://geek-blue.vercel.app/',
       image: `${import.meta.env.BASE_URL}projects/g33k.webp`,
       code: `${GITHUB}/Geek`,

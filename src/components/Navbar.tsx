@@ -53,27 +53,17 @@ export function Navbar() {
     })
   })
 
-  // Always shown on the hero. Past it, hides while scrolling down and comes
-  // back on scrolling up or when the pointer nears the top edge.
+  // Always shown on the hero. Past it, scrolling down hides it; scrolling up,
+  // moving the pointer to the top edge or tabbing into it brings it back.
   const [hidden, setHidden] = useState(false)
   useGSAP(() => {
-    let down = false
-    let nearTop = false
-    const update = (scroll = scrollY) => setHidden(scroll > innerHeight && down && !nearTop)
     ScrollTrigger.create({
       start: 0,
       end: 'max',
-      onUpdate: (self) => {
-        down = self.direction === 1
-        update(self.scroll())
-      },
+      onUpdate: (self) => setHidden(self.scroll() > innerHeight && self.direction === 1),
     })
-    // Leaving the top edge waits for the next scroll to hide it again.
     const onMove = (e: PointerEvent) => {
-      const near = e.clientY < 96
-      if (near === nearTop) return
-      nearTop = near
-      if (near) update()
+      if (e.clientY < 96) setHidden(false)
     }
     addEventListener('pointermove', onMove, { passive: true })
     return () => removeEventListener('pointermove', onMove)
@@ -93,10 +83,9 @@ export function Navbar() {
   return (
     <header
       ref={root}
+      onFocus={(e) => e.target.matches(':focus-visible') && setHidden(false)}
       className={`pointer-events-none fixed inset-x-0 top-0 z-60 h-(--nav-h) transition-[opacity,translate] duration-300 ease-out ${
-        hidden
-          ? '-translate-y-4 opacity-0 has-[:focus-visible]:translate-y-0 has-[:focus-visible]:opacity-100 [&_*]:pointer-events-none!'
-          : ''
+        hidden ? '-translate-y-4 opacity-0 **:pointer-events-none!' : ''
       }`}
     >
       <div className="flex h-full items-center justify-between gap-2 px-3 sm:px-5 md:px-10">

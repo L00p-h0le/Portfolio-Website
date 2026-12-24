@@ -34,7 +34,7 @@ export function About() {
       <h2
         data-statement
         aria-label={about.lines.join(' ').replace(/\*/g, '')}
-        className="font-display text-[clamp(1.6rem,6vw,7rem)] font-medium leading-[1.08] tracking-[-0.02em]"
+        className="font-display text-[clamp(1.5rem,8.6vw,11rem)] font-medium leading-[1.08] tracking-[-0.02em]"
       >
         {lines.map((words, l) => (
           <span key={l} aria-hidden="true" className="block whitespace-nowrap">

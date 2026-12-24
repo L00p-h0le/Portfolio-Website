@@ -96,7 +96,7 @@ export const content = {
 
   about: {
     /** One headline line each. Wrap a word in *asterisks* to set it in the accent serif. */
-    lines: ['Interfaces you can *feel*,', 'contracts you can *trust*.'],
+    lines: ['Interfaces you can *feel*', 'Contracts you can *trust*.'],
     /** Smaller line under the headline. */
     description: 'I build both halves of a dapp.',
   },

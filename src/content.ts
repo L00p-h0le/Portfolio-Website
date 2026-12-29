@@ -149,7 +149,7 @@ export const content = {
       status: 'Sepolia testnet',
       description:
         'A Uniswap V2-style exchange written from scratch in Solidity, with a price oracle and multi-hop swaps. Tested with 128,000 random trades and no broken invariants.',
-      live: 'https://dex-flame-nu.vercel.app/',
+      live: 'https://unidex-swap.vercel.app/',
       image: `${import.meta.env.BASE_URL}projects/unidex.webp`,
       code: `${GITHUB}/DEX`,
     },
@@ -158,7 +158,7 @@ export const content = {
       status: 'Sepolia testnet',
       description:
         'A staking farm with several pools that pays rewards from a pre-funded pot, so it never needs to mint tokens. Fuzzed and tested against common attacks.',
-      live: 'https://beginner-chef-zeta.vercel.app/',
+      live: 'https://beginner-chef.vercel.app/',
       image: `${import.meta.env.BASE_URL}projects/beginnerchef.webp`,
       code: `${GITHUB}/BeginnerChef`,
     },

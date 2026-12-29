@@ -20,9 +20,21 @@
   --fg: #131318;
   --accent: #e8401c;
   color-scheme: light;
+  --nav-h: 72px;
+}
+
+/* Inverted colours for one part of the page (the dark half of the work slider). */
+.theme-dark {
+  --bg: #131318;
+  --fg: #f2f0ea;
+  color-scheme: dark;
+}
+
+/* Derived per element, so they follow a .theme-dark scope too. */
+:root,
+.theme-dark {
   --muted: color-mix(in oklab, var(--fg) 56%, var(--bg));
   --line: color-mix(in oklab, var(--fg) 15%, var(--bg));
-  --nav-h: 72px;
 }
 
 /* ---------- Base ---------- */

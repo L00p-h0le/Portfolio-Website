@@ -1,117 +1,132 @@
-import { useEffect, useRef } from 'react'
-import type { CSSProperties } from 'react'
-import ScrollExpand from '../components/ScrollExpand'
+import { useRef } from 'react'
 import { content } from '../content'
 import type { Project } from '../content'
 import { gsap, MQ, ScrollTrigger, useGSAP } from '../lib/gsap'
-import { useMediaQuery } from '../lib/useMediaQuery'
-
-/** Scroll length of each project's expansion, in screen heights. */
-const SCROLL_DISTANCE = 1
-/** Extra scroll each project stays open at full screen before the next. */
-const HOLD_DISTANCE = 0.5
-/** Where the open frame ends up, in percent of the screen: under the navbar, with room for the details below. */
-const END = { left: 10, top: 10, width: 80, height: 62 }
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
 /**
- * Projects. On desktop each project is a ScrollExpand: its screenshot rests
- * as a framed card with the name over it, then opens into a large frame as
- * you scroll, with the details fading in on the page below it. Small screens get a plain stacked list, and visitors who prefer reduced
- * motion get the projects full screen one after another.
+ * Projects. On desktop a sticky column shows the active project's number and
+ * name in large type, swapping as each project scrolls into focus on the right.
  */
 export function Projects() {
   const root = useRef<HTMLElement>(null)
+  const index = useRef<HTMLSpanElement>(null)
   const projects = content.projects
-  const desktop = useMediaQuery(MQ.desktop)
-  const reduce = useMediaQuery(MQ.reduce)
 
   useGSAP(
     () => {
-      if (reduce) return
+      const mm = gsap.matchMedia()
+      mm.add({ motion: MQ.motion, desktop: MQ.desktop }, (ctx) => {
+        const { motion, desktop } = ctx.conditions as { motion: boolean; desktop: boolean }
+        const rows = gsap.utils.toArray<HTMLElement>('[data-row]')
 
-      // Heading rises out of its mask.
-      const head = gsap.timeline({ scrollTrigger: { trigger: root.current, start: 'top 70%' } })
-      head.from('[data-title]', { yPercent: 105, duration: 1.1, ease: 'power4.out' }, 0)
-      head.from('[data-head]', { autoAlpha: 0, y: 24, stagger: 0.08 }, 0.3)
+        // Sticky number and name: switch to whichever project is in focus.
+        if (desktop) {
+          const activate = (i: number) => {
+            if (index.current) index.current.textContent = pad(i + 1)
+            gsap.utils.toArray<HTMLElement>('[data-big]').forEach((el, k) => {
+              gsap.to(el, {
+                autoAlpha: k === i ? 1 : 0,
+                yPercent: k === i ? 0 : k < i ? -30 : 30,
+                duration: !motion ? 0 : k === i ? 0.8 : 0.4,
+                ease: 'power3.out',
+                overwrite: true,
+              })
+            })
+          }
+          gsap.set('[data-big]', {
+            autoAlpha: (k: number) => (k === 0 ? 1 : 0),
+            yPercent: (k: number) => (k === 0 ? 0 : 30),
+          })
+          rows.forEach((row, i) => {
+            ScrollTrigger.create({
+              trigger: row,
+              start: i === 0 ? 'top 90%' : 'top 40%',
+              end: 'bottom 40%',
+              onToggle: (self) => self.isActive && activate(i),
+            })
+          })
+        }
 
-      if (desktop) return
+        if (!motion) return
 
-      // Stacked list: screenshot wipes open, text rises.
-      gsap.utils.toArray<HTMLElement>('[data-panel]').forEach((panel) => {
-        const tl = gsap.timeline({ scrollTrigger: { trigger: panel, start: 'top 82%' } })
-        tl.from(panel.querySelector('[data-shot]'), { clipPath: 'inset(0 100% 0 0)', duration: 1.2, ease: 'power3.inOut' }, 0)
-        tl.from(panel.querySelector('[data-shot] img'), { scale: 1.15, duration: 1.6 }, 0)
-        tl.from(panel.querySelectorAll('[data-rise]'), { autoAlpha: 0, y: 26, duration: 0.7, stagger: 0.06 }, 0.2)
+        // Heading rises out of its mask.
+        const head = gsap.timeline({ scrollTrigger: { trigger: root.current, start: 'top 70%' } })
+        head.from('[data-title]', { yPercent: 105, duration: 1.1, ease: 'power4.out' }, 0)
+        head.from('[data-head]', { autoAlpha: 0, y: 24, stagger: 0.08 }, 0.3)
+
+        // Progress spine beside the list.
+        gsap.fromTo(
+          '[data-spine]',
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: 'none',
+            scrollTrigger: { trigger: '[data-list]', start: 'top 60%', end: 'bottom 60%', scrub: 0.3 },
+          },
+        )
+
+        rows.forEach((row) => {
+          const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 80%' } })
+          tl.from(row.querySelector('[data-rule]'), { scaleX: 0, duration: 1, ease: 'power3.inOut' }, 0)
+          tl.from(row.querySelectorAll('[data-rise]'), { autoAlpha: 0, y: 28, duration: 0.7, stagger: 0.07 }, 0.15)
+        })
       })
     },
-    { scope: root, dependencies: [desktop, reduce], revertOnUpdate: true },
+    { scope: root },
   )
 
-  // ScrollExpand sizes its scroll track in an effect, after the later
-  // sections have measured their triggers: measure everything again.
-  useEffect(() => {
-    ScrollTrigger.refresh()
-  }, [desktop, reduce])
-
   return (
-    <section id="projects" ref={root}>
-      <div className="relative">
-        <header className="px-5 pt-24 pb-16 md:px-10 lg:pt-36 lg:pb-20">
-          <h2 className="display-wide text-[clamp(2.4rem,11vw,5rem)] lg:text-[clamp(3rem,10.5vw,13rem)]">
-            <span className="block overflow-hidden pb-[0.06em]">
-              <span data-title className="block">
-                Projects
+    <section id="projects" ref={root} className="px-5 pt-24 md:px-10 lg:pt-36">
+      <div className="lg:grid lg:grid-cols-12 lg:gap-10">
+        <aside className="lg:col-span-5">
+          <div className="lg:sticky lg:top-[calc(var(--nav-h)+2.5rem)]">
+            <h2 className="display-wide text-[clamp(2.4rem,11vw,5rem)] lg:text-[clamp(2.5rem,4.6vw,8rem)]">
+              <span className="block overflow-hidden pb-[0.06em]">
+                <span data-title className="block">
+                  Projects
+                </span>
               </span>
-            </span>
-          </h2>
-          <p data-head className="mt-8 max-w-sm text-lg leading-relaxed text-muted lg:mt-10">
-            A few things I have designed and built. Each one links to the live version or the code.
-          </p>
-        </header>
+            </h2>
+            <p data-head className="mt-8 max-w-sm text-lg leading-relaxed text-muted">
+              A few things I have designed and built. Each one links to the live version or the code.
+            </p>
 
-        {desktop ? (
-          projects.map((project, i) => (
-            <ScrollExpand
-              // Remount when reduced motion changes, so the track is re-measured.
-              key={`${i}-${reduce}`}
-              id={`project-${i}`}
-              useWindowScroll
-              enabled={!reduce}
-              src={project.image}
-              alt=""
-              title={project.title}
-              titleClassName="display-wide [font-size:clamp(2rem,4.2vw,4.5rem)]!"
-              mediaClassName="object-top"
-              overlayClassName="px-[10%] pt-[calc(var(--details-top)*1vh)] text-left"
-              style={{ '--details-top': END.top + END.height + 4 } as CSSProperties}
-              startWidth={40}
-              startHeight={46}
-              startRadius={16}
-              endWidth={END.width}
-              endHeight={END.height}
-              endTop={END.top}
-              endRadius={16}
-              scrollDistance={reduce ? 0 : SCROLL_DISTANCE}
-              holdDistance={reduce ? 0 : HOLD_DISTANCE}
-              overlayScrim={0}
-              restScrim={0.4}
-              mediaZoom={1}
-            >
-              <OverlayDetails project={project} index={i} total={projects.length} />
-            </ScrollExpand>
-          ))
-        ) : (
-          <div className="flex flex-col gap-20 px-5 md:px-10">
-            {projects.map((project, i) => (
-              <StackedProject key={i} project={project} index={i} total={projects.length} />
-            ))}
+            <div className="mt-14 hidden lg:block">
+              <div className="relative h-[clamp(9rem,13vw,15rem)]" aria-hidden="true">
+                {projects.map((project, i) => (
+                  <div key={i} data-big className="absolute left-0 top-0">
+                    <div className="display-wide text-[clamp(4rem,9.4vw,11rem)] leading-none">{pad(i + 1)}</div>
+                    <div className="mt-3 font-display text-[clamp(1.5rem,2.4vw,2.5rem)] font-bold leading-none tracking-[-0.03em] text-accent">
+                      {project.title}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <p className="label mt-6 text-muted">
+                <span ref={index} className="text-fg">
+                  01
+                </span>{' '}
+                / {pad(projects.length)}
+              </p>
+            </div>
           </div>
-        )}
+        </aside>
+
+        <ol data-list className="relative mt-14 lg:col-span-7 lg:mt-0 lg:pl-10">
+          <span
+            data-spine
+            aria-hidden="true"
+            className="absolute bottom-0 left-0 top-0 hidden w-px origin-top bg-accent lg:block"
+          />
+          {projects.map((project, i) => (
+            <ProjectRow key={i} project={project} index={i} total={projects.length} />
+          ))}
+        </ol>
       </div>
 
-      <div className="flex flex-wrap items-end justify-between gap-6 px-5 py-24 md:px-10">
+      <div className="flex flex-wrap items-end justify-between gap-6 py-24">
         <p className="font-serif text-4xl italic leading-tight text-accent md:text-5xl">More on GitHub</p>
         <a
           href={content.contact.github}
@@ -125,8 +140,6 @@ export function Projects() {
     </section>
   )
 }
-
-type ItemProps = { project: Project; index: number; total: number }
 
 function Links({ project }: { project: Project }) {
   return (
@@ -145,57 +158,23 @@ function Links({ project }: { project: Project }) {
   )
 }
 
-/**
- * Desktop: the details on the page under the open frame. The frame itself
- * opens the project; the details let clicks through except on their links.
- */
-function OverlayDetails({ project, index, total }: ItemProps) {
-  const href = project.live ?? project.code
+function ProjectRow({ project, index, total }: { project: Project; index: number; total: number }) {
   return (
-    <>
-      {href && (
-        <a
-          href={href}
-          target="_blank"
-          rel="noreferrer"
-          tabIndex={-1}
-          aria-hidden="true"
-          className="absolute"
-          style={{ left: `${END.left}%`, top: `${END.top}%`, width: `${END.width}%`, height: `${END.height}%` }}
-        />
-      )}
-      <div className="pointer-events-none relative grid grid-cols-12 items-start gap-10">
-        <div className="col-span-4">
-          <span className="label block text-muted">
-            {pad(index + 1)} / {pad(total)}
-            {project.status && ` · ${project.status}`}
-          </span>
-          <h3 className="mt-3 font-display text-[clamp(2rem,3.6vw,3.5rem)] font-bold leading-none tracking-[-0.03em] text-accent">
-            {project.title}
-          </h3>
-        </div>
-        <p className="col-span-5 text-[clamp(0.875rem,0.95vw,1.05rem)] leading-relaxed text-muted">
-          {project.description}
-        </p>
-        <span className="pointer-events-auto col-span-3 flex justify-end gap-5">
-          <Links project={project} />
+    <li data-row className="relative pb-14 pt-8 md:pb-20">
+      <span data-rule aria-hidden="true" className="absolute inset-x-0 top-0 h-px origin-left bg-line" />
+      <div data-rise className="label flex justify-between text-muted">
+        <span>{project.status}</span>
+        <span>
+          {pad(index + 1)} / {pad(total)}
         </span>
       </div>
-    </>
-  )
-}
-
-/** Phones: a card in the stacked list. */
-function StackedProject({ project, index, total }: ItemProps) {
-  return (
-    <article data-panel className="relative">
       <a
-        data-shot
+        data-rise
         href={project.live ?? project.code}
         target="_blank"
         rel="noreferrer"
         aria-label={`${project.title}, open the project`}
-        className="group relative block aspect-[4/3] w-full overflow-hidden rounded-2xl border border-line bg-line"
+        className="group mt-6 block aspect-16/10 overflow-hidden rounded-2xl border border-line bg-line"
       >
         {project.image ? (
           <img
@@ -210,25 +189,18 @@ function StackedProject({ project, index, total }: ItemProps) {
           </span>
         )}
       </a>
-
-      <div className="mt-6">
-        <span data-rise className="label block text-muted">
-          {pad(index + 1)} / {pad(total)}
-          {project.status && ` · ${project.status}`}
-        </span>
-        <h3
-          data-rise
-          className="mt-3 font-display text-3xl font-bold leading-none tracking-[-0.02em] text-accent md:text-4xl"
-        >
-          {project.title}
-        </h3>
-        <p data-rise className="mt-4 max-w-lg leading-relaxed text-muted">
-          {project.description}
-        </p>
-        <div data-rise className="mt-5 flex gap-5">
-          <Links project={project} />
-        </div>
+      <h3
+        data-rise
+        className="mt-6 font-display text-3xl font-bold leading-none tracking-[-0.02em] text-accent md:text-4xl lg:sr-only"
+      >
+        {project.title}
+      </h3>
+      <p data-rise className="mt-4 max-w-xl text-lg leading-relaxed text-muted lg:mt-6">
+        {project.description}
+      </p>
+      <div data-rise className="mt-5 flex gap-5">
+        <Links project={project} />
       </div>
-    </article>
+    </li>
   )
 }
